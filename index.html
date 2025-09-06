@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tailwind CSS Calculator</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            animation: {
+              "pulse-slow": "pulse 2s infinite",
+            },
+          },
+        },
+      };
+    </script>
+  </head>
+  <body
+    class="min-h-screen bg-gradient-to-br from-purple-600 via-blue-600 to-indigo-800 flex items-center justify-center p-4"
+  >
+    <div
+      class="bg-white/10 backdrop-blur-lg rounded-2xl p-6 shadow-2xl border border-white/20 w-full max-w-sm"
+    >
+      <!-- Display -->
+      <div class="bg-black/80 text-white p-6 mb-6 rounded-xl text-right">
+        <input
+          type="text"
+          id="display"
+          class="text-4xl font-light min-h-[60px] flex items-center justify-end overflow-hidden bg-[#10152f] w-full rounded-xl text-right"
+          readonly
+        />
+      </div>
+
+      <!-- Buttons Grid -->
+      <div class="grid grid-cols-4 gap-3">
+        <!-- Row 1 -->
+        <button
+          id="clear"
+          class="bg-red-500/80 hover:bg-red-500/90 text-white font-semibold py-4 px-4 rounded-xl transition-all duration-200 hover:scale-105 active:scale-95 hover:shadow-lg text-lg"
+        >
+          C
+        </button>
+        <button
+          id="plus-minus"
+          class="bg-orange-500/80 hover:bg-orange-500/90 text-white font-semibold py-4 px-4 rounded-xl transition-all duration-200 hover:scale-105 active:scale-95 hover:shadow-lg text-lg"
+        >
+          ±
+        </button>
+        <button
+          id="percent"
+          class="bg-orange-500/80 hover:bg-orange-500/90 text-white font-semibold py-4 px-4 rounded-xl transition-all duration-200 hover:scale-105 active:scale-95 hover:shadow-lg text-lg"
+        >
+          %
+        </button>
+        <button
+          id="divide"
+          class="bg-orange-500 hover:bg-orange-600 text-white font-semibold py-4 px-4 rounded-xl transition-all duration-200 hover:scale-105 active:scale-95 hover:shadow-lg text-lg"
+        >
+          ÷
+        </button>
+
+        <!-- Row 2 -->
+        <button
+          class="number-btn bg-white/20 hover:bg-white/30 text-white font-semibold py-4 px-4 rounded-xl transition-all duration-200 hover:scale-105 active:scale-95 hover:shadow-lg text-lg border border-white/10"
+        >
+          7
+        </button>
+        <button
+          class="number-btn bg-white/20 hover:bg-white/30 text-white font-semibold py-4 px-4 rounded-xl transition-all duration-200 hover:scale-105 active:scale-95 hover:shadow-lg text-lg border border-white/10"
+        >
+          8
+        </button>
+        <button
+          class="number-btn bg-white/20 hover:bg-white/30 text-white font-semibold py-4 px-4 rounded-xl transition-all duration-200 hover:scale-105 active:scale-95 hover:shadow-lg text-lg border border-white/10"
+        >
+          9
+        </button>
+        <button
+          id="multiply"
+          class="bg-orange-500 hover:bg-orange-600 text-white font-semibold py-4 px-4 rounded-xl transition-all duration-200 hover:scale-105 active:scale-95 hover:shadow-lg text-lg"
+        >
+          ×
+        </button>
+
+        <!-- Row 3 -->
+        <button
+          class="number-btn bg-white/20 hover:bg-white/30 text-white font-semibold py-4 px-4 rounded-xl transition-all duration-200 hover:scale-105 active:scale-95 hover:shadow-lg text-lg border border-white/10"
+        >
+          4
+        </button>
+        <button
+          class="number-btn bg-white/20 hover:bg-white/30 text-white font-semibold py-4 px-4 rounded-xl transition-all duration-200 hover:scale-105 active:scale-95 hover:shadow-lg text-lg border border-white/10"
+        >
+          5
+        </button>
+        <button
+          class="number-btn bg-white/20 hover:bg-white/30 text-white font-semibold py-4 px-4 rounded-xl transition-all duration-200 hover:scale-105 active:scale-95 hover:shadow-lg text-lg border border-white/10"
+        >
+          6
+        </button>
+        <button
+          id="subtract"
+          class="bg-orange-500 hover:bg-orange-600 text-white font-semibold py-4 px-4 rounded-xl transition-all duration-200 hover:scale-105 active:scale-95 hover:shadow-lg text-lg"
+        >
+          −
+        </button>
+
+        <!-- Row 4 -->
+        <button
+          class="number-btn bg-white/20 hover:bg-white/30 text-white font-semibold py-4 px-4 rounded-xl transition-all duration-200 hover:scale-105 active:scale-95 hover:shadow-lg text-lg border border-white/10"
+        >
+          1
+        </button>
+        <button
+          class="number-btn bg-white/20 hover:bg-white/30 text-white font-semibold py-4 px-4 rounded-xl transition-all duration-200 hover:scale-105 active:scale-95 hover:shadow-lg text-lg border border-white/10"
+        >
+          2
+        </button>
+        <button
+          class="number-btn bg-white/20 hover:bg-white/30 text-white font-semibold py-4 px-4 rounded-xl transition-all duration-200 hover:scale-105 active:scale-95 hover:shadow-lg text-lg border border-white/10"
+        >
+          3
+        </button>
+        <button
+          id="add"
+          class="bg-orange-500 hover:bg-orange-600 text-white font-semibold py-4 px-4 rounded-xl transition-all duration-200 hover:scale-105 active:scale-95 hover:shadow-lg text-lg"
+        >
+          +
+        </button>
+
+        <!-- Row 5 -->
+        <button
+          class="number-btn bg-white/20 hover:bg-white/30 text-white font-semibold py-4 px-4 rounded-xl transition-all duration-200 hover:scale-105 active:scale-95 hover:shadow-lg text-lg border border-white/10 col-span-2"
+        >
+          0
+        </button>
+        <button
+          id="decimal"
+          class="bg-white/20 hover:bg-white/30 text-white font-semibold py-4 px-4 rounded-xl transition-all duration-200 hover:scale-105 active:scale-95 hover:shadow-lg text-lg border border-white/10"
+        >
+          .
+        </button>
+        <button
+          id="equals"
+          class="bg-green-500 hover:bg-green-600 text-white font-semibold py-4 px-4 rounded-xl transition-all duration-200 hover:scale-105 active:scale-95 hover:shadow-lg text-lg animate-pulse-slow"
+        >
+          =
+        </button>
+      </div>
+    </div>
+    <script src="script.js"></script>
+  </body>
+</html>
